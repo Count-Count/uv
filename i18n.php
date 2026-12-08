@@ -1,6 +1,7 @@
 <?php
 // TRANSLATION
-if($_GET["lang"] == "de") {
+$reqlang = $_GET["lang"] ?? "";
+if($reqlang == "de") {
 $lang = "de";
 $langf = "Deutsch";
 $th = "Benutzernamen-Tool";
@@ -16,7 +17,7 @@ $t7 = "Der Benutzername ist noch nicht registriert.";
 $t8 = "Bitte einen Nutzernamen eingeben.";
 $t9 = "Los!";
 }
-elseif($_GET["lang"] == "ru") {
+elseif($reqlang == "ru") {
 $lang = "ru";
 $langf = "Pусский";
 $th = "Инструмент для проверки имён пользователей";
@@ -32,7 +33,7 @@ $t7 = "Имя пользователя не зарегистрировано.";
 $t8 = "Пожалуйста, введите имя пользователя для проверки.";
 $t9 = "НАЧАТЬ!";
 }
-elseif($_GET["lang"] == "zh") {
+elseif($reqlang == "zh") {
 $lang = "zh";
 $langf = "中文";
 $th = "用户名检查";
@@ -48,7 +49,7 @@ $t7 = "用户名未被注册。";
 $t8 = "请输入一个要检查的用户名";
 $t9 = "开始！";
 }
-elseif($_GET["lang"] == "hy") {
+elseif($reqlang == "hy") {
 $lang = "hy";
 $langf = "Հայերեն";
 $th = "Մասնակցային անունները ստուգելու գործիք";
@@ -64,7 +65,7 @@ $t7 = "Մասնակցային անունը գրանցված է:";
 $t8 = "Խնդրում ենք մուտքագրել մասնակցային անունը՝ ստուգելու համար:";
 $t9 = "ՍԿՍԵԼ";
 }
-elseif($_GET["lang"] == "es") {
+elseif($reqlang == "es") {
 $lang = "es";
 $langf = "Español";
 $th = "Validador de nombres de usuario";
@@ -80,7 +81,7 @@ $t7 = "El nombre de usuario no está registrado.";
 $t8 = "Por favor introduce un nombre de usuario para ser comprobado.";
 $t9 = "Comprobar";
 }
-elseif($_GET["lang"] == "ca") {
+elseif($reqlang == "ca") {
 $lang = "ca";
 $langf = "Català";
 $th = "Validador de nom d'usuari";
@@ -96,7 +97,7 @@ $t7 = "El nom d'usuari no està registrat.";
 $t8 = "Per favor, introdueix un nom d'usuari per a ser comprovat.";
 $t9 = "Som-hi!";
 }
-elseif($_GET["lang"] == "ar") {
+elseif($reqlang == "ar") {
 $lang = "ar";
 $langf = "العربية";
 $th = "أداة التحقق لأسماء المستخدمين";
@@ -112,7 +113,7 @@ $t7 = "الاسم غير مسجل من قبل.";
 $t8 = "أدخل الاسم المطلوب للفحص.";
 $t9 = "أذهب!";
 }
-elseif($_GET["lang"] == "id") {
+elseif($reqlang == "id") {
 $lang = "id";
 $langf = "Bahasa Indonesia";
 $th = "Validator nama pengguna";
@@ -128,7 +129,7 @@ $t7 = "Nama pengguna belum terdaftar.";
 $t8 = "Masukkan nama pengguna untuk diperiksa.";
 $t9 = "Jalankan!";
 }
-elseif($_GET["lang"] == "ja") {
+elseif($reqlang == "ja") {
 $lang = "ja";
 $langf = "日本語";
 $th = "利用者名 バリデータ";

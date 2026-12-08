@@ -2,7 +2,8 @@
 <html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
 <head>
   <meta http-equiv="Content-type" content="text/html;charset=UTF-8" />
-  <title><?php require ("i18n.php"); echo $th; ?></title>
+  <?php require_once "i18n.php"; ?>
+  <title><?php echo $th; ?></title>
   <link href="//tools-static.wmflabs.org/cdnjs/ajax/libs/twitter-bootstrap/3.3.6/css/bootstrap.min.css" rel="stylesheet">
   <script src="//tools-static.wmflabs.org/cdnjs/ajax/libs/jquery/2.2.0/jquery.min.js"></script>
   <script src="//tools-static.wmflabs.org/cdnjs/ajax/libs/twitter-bootstrap/3.3.6/js/bootstrap.min.js"></script>
@@ -20,7 +21,7 @@
       </div>
         <ul class="nav navbar-nav navbar-right">
         <li class="dropdown">
-          <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false"><span class="glyphicon glyphicon-wrench" aria-hidden="true"></span> <?php require ("i18n.php"); echo $langf; ?>
+          <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false"><span class="glyphicon glyphicon-wrench" aria-hidden="true"></span> <?php echo $langf; ?>
         <span class="caret"></span></a>
           <ul class="dropdown-menu">
             <li><a href="index.php?lang=ar">العربية (ar)</a></li>
@@ -47,10 +48,11 @@
 <div class="well form-submit">
 <form action="index.php">
 <?php
-if($_GET["specialform"] == "dewiki") {
+$specialform = $_GET["specialform"] ?? "";
+if($specialform == "dewiki") {
 echo "<input type=\"hidden\" name=\"specialform\" value=\"dewiki\" />";
 echo "<b><p>Neuer Benutzername:</p></b>";
-} elseif($_GET["specialform"] == "eswiki") {
+} elseif($specialform == "eswiki") {
 echo "<input type=\"hidden\" name=\"specialform\" value=\"eswiki\" />";
 echo "<b><p>Solicita un nombre de usuario nuevo por el que quieras que se te conozca a través de todos los proyectos:</p></b>";
 }
@@ -75,8 +77,8 @@ echo "$text";
 echo "</div>";
 }
 
-$username = $_GET['username'];
-if(isset($username) && !empty($username)) {
+$username = $_GET['username'] ?? '';
+if(is_string($username) && $username !== '') {
 
 echo "<span class=\"glyphicon glyphicon-user\" aria-hidden=\"true\"></span> <b>";
 echo $un; echo ":</b> "; echo htmlspecialchars($username);
@@ -102,19 +104,23 @@ if ($valid == "true")  {
     okmsg($t5);
         $tools_pw = posix_getpwuid(posix_getuid());
         $tools_mycnf = parse_ini_file($tools_pw['dir'] . "/replica.my.cnf");
-        $db = new mysqli('s7.web.db.svc.wikimedia.cloud', $tools_mycnf['user'], $tools_mycnf['password'],
-                'centralauth_p');
-        if ($db->connect_errno)
-                die("Failed to connect to MySQL: (" . $db->connect_errno . ") " . $db->connect_error);
-        $r = $db->query('select gu_name from globaluser where gu_name = "' . $db->real_escape_string($username) . '" limit 1;');
+        try {
+                $db = new mysqli('s7.web.db.svc.wikimedia.cloud', $tools_mycnf['user'], $tools_mycnf['password'],
+                        'centralauth_p');
+                $stmt = $db->prepare('select gu_name from globaluser where gu_name = ? limit 1');
+                $stmt->bind_param('s', $username);
+                $stmt->execute();
+                $cnt = $stmt->get_result()->num_rows;
+        } catch (mysqli_sql_exception $e) {
+                die("Failed to query MySQL: (" . $e->getCode() . ") " . htmlspecialchars($e->getMessage()));
+        }
         unset($tools_mycnf, $tools_pw);
-        $cnt = $r->num_rows;
         if ($cnt == "1"){
          errormsg($t6);
         } else  {
         okmsg($t7);
 
-        if($_GET["specialform"] == "dewiki") {
+        if($specialform == "dewiki") {
         echo "<div class=\"form-group\">
 <form id=\"upload\" method=\"post\" enctype=\"multipart/form-data\" action=\"https://de.wikipedia.org/w/index.php?title=Wikipedia:Benutzernamen_%C3%A4ndern&action=edit&section=new&nosummary=1&dtenable=0\" style=\"display:inline\">
 <h1>Benutzername &auml;ndern</h1>
@@ -132,7 +138,7 @@ if ($valid == "true")  {
 <input class=\"btn btn-primary\" name=\"wpPreview\" value=\"Vorschau & Speichern\" type=\"submit\">
 </form>
 </div>";
-        } elseif($_GET["specialform"] == "eswiki") {
+        } elseif($specialform == "eswiki") {
 echo "<div class=\"form-group\">
 <form id=\"upload\" method=\"post\" enctype=\"multipart/form-data\" action=\"https://es.wikipedia.org/w/index.php?title=Wikipedia:Cambiar_el_nombre_de_usuario&action=edit&section=new&nosummary=1&dtenable=0\" style=\"display:inline\">
 <h1>Cambiar el nombre de usuario</h1>
